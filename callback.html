@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization complete</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 640px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
+  h1 { font-size: 20px; }
+  code { display: block; word-break: break-all; background: rgba(127,127,127,.15); padding: 12px; border-radius: 6px; margin-top: 8px; font-size: 13px; }
+  p.hint { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>تم استلام الموافقة</h1>
+<p class="hint">This page only displays the authorization code so the operator can copy it. It stores nothing and sends nothing anywhere.</p>
+<p>code:</p>
+<code id="code">—</code>
+<p class="hint" id="state"></p>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.getElementById('code').textContent = q.get('code') || ('ERROR: ' + (q.get('error') || 'no code'));
+  var s = q.get('scope');
+  if (s) document.getElementById('state').textContent = 'scope: ' + s;
+</script>
+</body>
+</html>
